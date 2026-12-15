@@ -1,0 +1,113 @@
+{
+  "version": 1,
+  "tables": {
+    "devices": {
+      "fields": [
+        {
+          "name": "id",
+          "type": "string"
+        },
+        {
+          "name": "wallet",
+          "type": "string"
+        },
+        {
+          "name": "title",
+          "type": "string"
+        },
+        {
+          "name": "currency",
+          "type": "string"
+        },
+        {
+          "name": "key",
+          "type": "string"
+        },
+        {
+          "name": "base_url",
+          "type": "string"
+        },
+        {
+          "name": "profit",
+          "type": "number"
+        },
+        {
+          "name": "boltz",
+          "type": "boolean"
+        }
+      ]
+    },
+    "claims": {
+      "fields": [
+        {
+          "name": "id",
+          "type": "string"
+        },
+        {
+          "name": "fossa_id",
+          "type": "string"
+        },
+        {
+          "name": "wallet",
+          "type": "string"
+        },
+        {
+          "name": "title",
+          "type": "string"
+        },
+        {
+          "name": "base_url",
+          "type": "string"
+        },
+        {
+          "name": "payload",
+          "type": "string"
+        },
+        {
+          "name": "k1",
+          "type": "string"
+        },
+        {
+          "name": "state",
+          "type": "string"
+        },
+        {
+          "name": "payout_hash",
+          "type": "string"
+        },
+        {
+          "name": "checking_id",
+          "type": "string"
+        },
+        {
+          "name": "timestamp",
+          "type": "integer"
+        },
+        {
+          "name": "sats",
+          "type": "integer"
+        },
+        {
+          "name": "amount",
+          "type": "integer"
+        },
+        {
+          "name": "profit",
+          "type": "number"
+        }
+      ]
+    },
+    "invoices": {
+      "fields": [
+        {
+          "name": "id",
+          "type": "string"
+        },
+        {
+          "name": "claim",
+          "type": "string"
+        }
+      ]
+    }
+  }
+}

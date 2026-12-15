@@ -1,0 +1,352 @@
+{
+  "id": "fossaatm",
+  "name": "FOSSA ATM",
+  "short_description": "Manage FOSSA ATMs and redeem encrypted vouchers through Lightning.",
+  "tile": "/ext-assets/fossaatm/assets/icon.png",
+  "version": "0.1.0",
+  "min_lnbits_version": "1.7.1",
+  "extension_type": "wasm",
+  "contributors": [
+    {
+      "name": "Ben Arc",
+      "uri": "mailto:ben@lnbits.com",
+      "role": "Developer"
+    },
+    {
+      "name": "BlackCoffee",
+      "uri": "https://github.com/blackcoffee",
+      "role": "Developer"
+    },
+    {
+      "name": "Vlad Stan",
+      "uri": "https://github.com/motorina0",
+      "role": "Developer"
+    },
+    {
+      "name": "dni",
+      "uri": "https://github.com/dni",
+      "role": "Developer"
+    }
+  ],
+  "license": "MIT",
+  "wasm": {
+    "module": "wasm/fossaatm.wasm",
+    "wit": "wasm/fossaatm.wit",
+    "world": "fossaatm",
+    "exports": [
+      {
+        "name": "options",
+        "visibility": "authenticated",
+        "sync": true
+      },
+      {
+        "name": "devices",
+        "visibility": "authenticated",
+        "sync": true
+      },
+      {
+        "name": "create-device",
+        "visibility": "authenticated",
+        "sync": true
+      },
+      {
+        "name": "read-device",
+        "visibility": "authenticated",
+        "sync": true
+      },
+      {
+        "name": "update-device",
+        "visibility": "authenticated",
+        "sync": true
+      },
+      {
+        "name": "delete-device",
+        "visibility": "authenticated",
+        "sync": true
+      },
+      {
+        "name": "provision",
+        "visibility": "authenticated",
+        "sync": true
+      },
+      {
+        "name": "payments",
+        "visibility": "authenticated",
+        "sync": true
+      },
+      {
+        "name": "delete-payment",
+        "visibility": "authenticated",
+        "sync": true
+      },
+      {
+        "name": "payment-link",
+        "visibility": "authenticated",
+        "sync": true
+      },
+      {
+        "name": "withdraw-info",
+        "visibility": "public",
+        "sync": true
+      },
+      {
+        "name": "withdraw-callback",
+        "visibility": "public",
+        "sync": true
+      },
+      {
+        "name": "claim",
+        "visibility": "public",
+        "sync": true
+      },
+      {
+        "name": "direct",
+        "visibility": "public",
+        "sync": true
+      },
+      {
+        "name": "unavailable",
+        "visibility": "public",
+        "sync": true
+      },
+      {
+        "name": "reconcile",
+        "visibility": "event",
+        "sync": true
+      }
+    ]
+  },
+  "ui_routes": [
+    {
+      "path": "/fossaatm",
+      "auth": "user",
+      "entrypoint": "ui/index.html",
+      "path_params": {}
+    },
+    {
+      "path": "/fossaatm/atm",
+      "auth": "public",
+      "entrypoint": "ui/index.html",
+      "path_params": {}
+    },
+    {
+      "path": "/fossaatm/print/{payment_id}",
+      "auth": "public",
+      "entrypoint": "ui/index.html",
+      "path_params": {
+        "payment_id": "payment_id"
+      }
+    }
+  ],
+  "api_routes": [
+    {
+      "method": "GET",
+      "path": "/options",
+      "export": "options",
+      "auth": "user",
+      "response_mode": "http",
+      "path_params": {}
+    },
+    {
+      "method": "GET",
+      "path": "/fossa",
+      "export": "devices",
+      "auth": "user",
+      "response_mode": "http",
+      "path_params": {}
+    },
+    {
+      "method": "POST",
+      "path": "/fossa",
+      "export": "create-device",
+      "auth": "user",
+      "response_mode": "http",
+      "path_params": {}
+    },
+    {
+      "method": "GET",
+      "path": "/fossa/{fossa_id}",
+      "export": "read-device",
+      "auth": "user",
+      "response_mode": "http",
+      "path_params": {
+        "fossa_id": "fossa_id"
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/fossa/{fossa_id}",
+      "export": "update-device",
+      "auth": "user",
+      "response_mode": "http",
+      "path_params": {
+        "fossa_id": "fossa_id"
+      }
+    },
+    {
+      "method": "DELETE",
+      "path": "/fossa/{fossa_id}",
+      "export": "delete-device",
+      "auth": "user",
+      "response_mode": "http",
+      "path_params": {
+        "fossa_id": "fossa_id"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/fossa/{fossa_id}/provision",
+      "export": "provision",
+      "auth": "user",
+      "response_mode": "http",
+      "path_params": {
+        "fossa_id": "fossa_id"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/atm",
+      "export": "payments",
+      "auth": "user",
+      "response_mode": "http",
+      "path_params": {}
+    },
+    {
+      "method": "DELETE",
+      "path": "/atm/{payment_id}",
+      "export": "delete-payment",
+      "auth": "user",
+      "response_mode": "http",
+      "path_params": {
+        "payment_id": "payment_id"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/atm/{payment_id}/link",
+      "export": "payment-link",
+      "auth": "user",
+      "response_mode": "http",
+      "path_params": {
+        "payment_id": "payment_id"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/lnurl/{fossa_id}",
+      "export": "withdraw-info",
+      "auth": "public",
+      "response_mode": "http",
+      "path_params": {
+        "fossa_id": "fossa_id"
+      },
+      "ownerContext": {
+        "table": "devices",
+        "idParam": "fossa_id"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/lnurl/cb/{payment_id}",
+      "export": "withdraw-callback",
+      "auth": "public",
+      "response_mode": "http",
+      "path_params": {
+        "payment_id": "payment_id"
+      },
+      "ownerContext": {
+        "table": "claims",
+        "idParam": "payment_id"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/claim/{fossa_id}",
+      "export": "claim",
+      "auth": "public",
+      "response_mode": "http",
+      "path_params": {
+        "fossa_id": "fossa_id"
+      },
+      "ownerContext": {
+        "table": "devices",
+        "idParam": "fossa_id"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/ln/{fossa_id}",
+      "export": "direct",
+      "auth": "public",
+      "response_mode": "http",
+      "path_params": {
+        "fossa_id": "fossa_id"
+      },
+      "ownerContext": {
+        "table": "devices",
+        "idParam": "fossa_id"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/boltz/{lnurl}/{onchain_liquid}/{address}",
+      "export": "unavailable",
+      "auth": "public",
+      "response_mode": "http",
+      "path_params": {
+        "lnurl": "lnurl",
+        "onchain_liquid": "onchain_liquid",
+        "address": "address"
+      }
+    }
+  ],
+  "permissions": [
+    {
+      "id": "ext.storage.read",
+      "description": "Read owned devices, payout states and invoice reservations."
+    },
+    {
+      "id": "ext.storage.write",
+      "description": "Manage devices and record single-use claims."
+    },
+    {
+      "id": "ext.storage.transaction",
+      "description": "Atomically reserve a voucher and its payout invoice."
+    },
+    {
+      "id": "wallet.list",
+      "description": "Select an owned Lightning wallet."
+    },
+    {
+      "id": "utils.basic",
+      "description": "Convert fiat amounts, generate secure keys and validate BOLT11 invoices."
+    },
+    {
+      "id": "wallet.pay_invoice_background",
+      "description": "Resolve and redeem one ATM claim under a per-wallet spending grant."
+    },
+    {
+      "id": "wallet.payments.refresh",
+      "description": "Allow the owner to reconcile a pending payout."
+    },
+    {
+      "id": "scheduler.user",
+      "description": "Check pending payouts once per minute without resending.",
+      "policies": [
+        {
+          "handler": "reconcile",
+          "cron_expression": "* * * * *",
+          "timezone": "UTC",
+          "max_jobs_per_user": 1
+        }
+      ]
+    }
+  ],
+  "tags": [
+    "atm",
+    "hardware"
+  ],
+  "warning": "Requires LNbits dev e3a66e8035a8708cae1614312dadfe57cd26d21e. Released 1.7.1 lacks essential transaction and payment APIs. See README for the firmware URL redirect.",
+  "terms_and_conditions_md": "https://raw.githubusercontent.com/lnbits/fossaatm/v0.1.0/toc.md",
+  "description_md": "https://raw.githubusercontent.com/lnbits/fossaatm/v0.1.0/description.md"
+}
