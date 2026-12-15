@@ -60,3 +60,8 @@ body {
 .paper .qrcode__outer {
   max-width: 450px;
 }
+@media (max-width: 599px) {
+  .paper td:first-child {
+    width: 34%;
+  }
+}
