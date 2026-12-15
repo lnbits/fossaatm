@@ -279,7 +279,7 @@
 
   <q-dialog v-model="formDialog.show" @hide="closeFormDialog">
     <q-card class="q-pa-lg q-pt-xl lnbits__dialog-card">
-      <q-form @submit="sendFormData" class="q-gutter-md">
+      <div class="q-gutter-md">
         <q-input
           filled
           dense
@@ -328,7 +328,7 @@
             unelevated
             color="primary"
             :disable=" formDialog.data.title == ''"
-            type="submit"
+            @click="sendFormData"
             >Update Fossa</q-btn
           >
           <q-btn
@@ -336,14 +336,14 @@
             unelevated
             color="primary"
             :disable="formDialog.data.title == ''"
-            type="submit"
+            @click="sendFormData"
             >Create Fossa</q-btn
           >
           <q-btn @click="cancelFormDialog" flat color="grey" class="q-ml-auto"
             >Cancel</q-btn
           >
         </div>
-      </q-form>
+      </div>
     </q-card>
   </q-dialog>
 </div>

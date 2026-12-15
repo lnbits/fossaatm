@@ -6,6 +6,16 @@
 </div>
 <template v-else-if="payment_id"
   ><div class="paper text-center">
+    <q-btn
+      flat
+      dense
+      class="float-right"
+      color="primary"
+      icon="print"
+      aria-label="Print"
+      @click="printReceipt"
+      ><q-tooltip>Print receipt</q-tooltip></q-btn
+    >
     <h4>ATM receipt for "{{ data.title }}"</h4>
     <table>
       <tbody>
@@ -17,15 +27,6 @@
     </table>
     <div class="q-mt-lg">Scan to open the claim page</div>
     <atm-code :value="claimUrl" @copy="copyText(claimUrl)"></atm-code>
-    <div>
-      <q-btn
-        unelevated
-        color="primary"
-        icon="print"
-        label="Print"
-        @click="printReceipt"
-      ></q-btn>
-    </div>
   </div>
 </template>
 <template v-else
@@ -102,7 +103,7 @@
             </q-tab-panel>
             <q-tab-panel name="ln">
               <div class="text-h8">Lightning / LNaddress / LNURL-pay</div>
-              <q-form @submit="sendLNaddress" class="q-gutter-md">
+              <div class="q-gutter-md">
                 <q-input
                   filled
                   dense
@@ -117,12 +118,12 @@
                     unelevated
                     color="primary"
                     :disable="ln == ''"
-                    type="submit"
+                    @click="sendLNaddress"
                     label="Withdraw"
                     :loading="sending"
                   ></q-btn>
                 </div>
-              </q-form>
+              </div>
             </q-tab-panel>
           </q-tab-panels>
         </q-card-section>

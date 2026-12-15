@@ -165,6 +165,8 @@ const admin = {
   async mounted() {
     const options = await call('/options')
     this.wallets = options.wallets
+    this.fossaTable.columns.find(c => c.name === 'wallet').format = value =>
+      this.wallets.find(w => w.value === value)?.label || 'Unavailable'
     this.currency = [...new Set(['USD', ...options.currencies, 'sat'])]
     await this.refresh()
   },

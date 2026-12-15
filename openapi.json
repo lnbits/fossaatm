@@ -1,0 +1,51 @@
+{
+  "routes": {
+    "options": {
+      "summary": "FOSSA options"
+    },
+    "devices": {
+      "summary": "FOSSA devices"
+    },
+    "create-device": {
+      "summary": "FOSSA create device"
+    },
+    "read-device": {
+      "summary": "FOSSA read device"
+    },
+    "update-device": {
+      "summary": "FOSSA update device"
+    },
+    "delete-device": {
+      "summary": "FOSSA delete device"
+    },
+    "provision": {
+      "summary": "FOSSA provision"
+    },
+    "payments": {
+      "summary": "FOSSA payments"
+    },
+    "delete-payment": {
+      "summary": "FOSSA delete payment"
+    },
+    "payment-link": {
+      "summary": "FOSSA payment link"
+    },
+    "withdraw-info": {
+      "summary": "FOSSA withdraw info",
+      "x-lnbits-local-lnurl": true
+    },
+    "withdraw-callback": {
+      "summary": "FOSSA withdraw callback",
+      "x-lnbits-local-lnurl": true
+    },
+    "claim": {
+      "summary": "FOSSA claim"
+    },
+    "direct": {
+      "summary": "FOSSA direct"
+    },
+    "unavailable": {
+      "summary": "FOSSA unavailable"
+    }
+  }
+}

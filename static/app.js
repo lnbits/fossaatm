@@ -23,7 +23,8 @@ const _hoisted_19 = ["onClick"]
 const _hoisted_20 = ["onClick"]
 const _hoisted_21 = ["onClick"]
 const _hoisted_22 = ["onClick"]
-const _hoisted_23 = { class: "row q-mt-lg" }
+const _hoisted_23 = { class: "q-gutter-md" }
+const _hoisted_24 = { class: "row q-mt-lg" }
 
 return function render(_ctx, _cache) {
   const _component_q_btn = _resolveComponent("q-btn")
@@ -39,7 +40,6 @@ return function render(_ctx, _cache) {
   const _component_q_separator = _resolveComponent("q-separator")
   const _component_q_select = _resolveComponent("q-select")
   const _component_q_toggle = _resolveComponent("q-toggle")
-  const _component_q_form = _resolveComponent("q-form")
   const _component_q_dialog = _resolveComponent("q-dialog")
 
   return (_openBlock(), _createElementBlock("div", _hoisted_1, [
@@ -474,98 +474,92 @@ return function render(_ctx, _cache) {
       default: _withCtx(() => [
         _createVNode(_component_q_card, { class: "q-pa-lg q-pt-xl lnbits__dialog-card" }, {
           default: _withCtx(() => [
-            _createVNode(_component_q_form, {
-              onSubmit: _ctx.sendFormData,
-              class: "q-gutter-md"
-            }, {
-              default: _withCtx(() => [
-                _createVNode(_component_q_input, {
-                  filled: "",
-                  dense: "",
-                  modelValue: _ctx.formDialog.data.title,
-                  "onUpdate:modelValue": $event => ((_ctx.formDialog.data.title) = $event),
-                  modelModifiers: { trim: true },
-                  type: "text",
-                  label: "Title"
-                }, null, 8 /* PROPS */, ["modelValue", "onUpdate:modelValue"]),
-                _createVNode(_component_q_select, {
-                  filled: "",
-                  dense: "",
-                  "emit-value": "",
-                  "map-options": "",
-                  modelValue: _ctx.formDialog.data.wallet,
-                  "onUpdate:modelValue": $event => ((_ctx.formDialog.data.wallet) = $event),
-                  options: _ctx.wallets,
-                  label: "Wallet *"
-                }, null, 8 /* PROPS */, ["modelValue", "onUpdate:modelValue", "options"]),
-                _createVNode(_component_q_select, {
-                  filled: "",
-                  dense: "",
-                  modelValue: _ctx.formDialog.data.currency,
-                  "onUpdate:modelValue": $event => ((_ctx.formDialog.data.currency) = $event),
-                  type: "text",
-                  label: "Fiat currency for fossa",
-                  options: _ctx.currency
-                }, null, 8 /* PROPS */, ["modelValue", "onUpdate:modelValue", "options"]),
-                _createVNode(_component_q_input, {
-                  filled: "",
-                  dense: "",
-                  modelValue: _ctx.formDialog.data.profit,
-                  "onUpdate:modelValue": $event => ((_ctx.formDialog.data.profit) = $event),
-                  modelModifiers: { number: true },
-                  min: "0",
-                  step: "0.01",
-                  type: "number",
-                  max: "90",
-                  label: "Profit margin (% added to invoices/deducted from faucets)"
-                }, null, 8 /* PROPS */, ["modelValue", "onUpdate:modelValue"]),
-                _createVNode(_component_q_toggle, {
-                  label: "On-chain/Liquid support unavailable",
-                  "model-value": false,
-                  disable: ""
-                }),
-                _cache[26] || (_cache[26] = _createElementVNode("div", { class: "text-caption text-grey" }, " Disabled while a replacement swap provider is integrated. ", -1 /* CACHED */)),
-                _createElementVNode("div", _hoisted_23, [
-                  (_ctx.formDialog.data.id)
-                    ? (_openBlock(), _createBlock(_component_q_btn, {
-                        key: 0,
-                        unelevated: "",
-                        color: "primary",
-                        disable:  _ctx.formDialog.data.title == '',
-                        type: "submit"
-                      }, {
-                        default: _withCtx(() => [...(_cache[23] || (_cache[23] = [
-                          _createTextVNode("Update Fossa", -1 /* CACHED */)
-                        ]))]),
-                        _: 1 /* STABLE */
-                      }, 8 /* PROPS */, ["disable"]))
-                    : (_openBlock(), _createBlock(_component_q_btn, {
-                        key: 1,
-                        unelevated: "",
-                        color: "primary",
-                        disable: _ctx.formDialog.data.title == '',
-                        type: "submit"
-                      }, {
-                        default: _withCtx(() => [...(_cache[24] || (_cache[24] = [
-                          _createTextVNode("Create Fossa", -1 /* CACHED */)
-                        ]))]),
-                        _: 1 /* STABLE */
-                      }, 8 /* PROPS */, ["disable"])),
-                  _createVNode(_component_q_btn, {
-                    onClick: _ctx.cancelFormDialog,
-                    flat: "",
-                    color: "grey",
-                    class: "q-ml-auto"
-                  }, {
-                    default: _withCtx(() => [...(_cache[25] || (_cache[25] = [
-                      _createTextVNode("Cancel", -1 /* CACHED */)
-                    ]))]),
-                    _: 1 /* STABLE */
-                  }, 8 /* PROPS */, ["onClick"])
-                ])
-              ]),
-              _: 1 /* STABLE */
-            }, 8 /* PROPS */, ["onSubmit"])
+            _createElementVNode("div", _hoisted_23, [
+              _createVNode(_component_q_input, {
+                filled: "",
+                dense: "",
+                modelValue: _ctx.formDialog.data.title,
+                "onUpdate:modelValue": $event => ((_ctx.formDialog.data.title) = $event),
+                modelModifiers: { trim: true },
+                type: "text",
+                label: "Title"
+              }, null, 8 /* PROPS */, ["modelValue", "onUpdate:modelValue"]),
+              _createVNode(_component_q_select, {
+                filled: "",
+                dense: "",
+                "emit-value": "",
+                "map-options": "",
+                modelValue: _ctx.formDialog.data.wallet,
+                "onUpdate:modelValue": $event => ((_ctx.formDialog.data.wallet) = $event),
+                options: _ctx.wallets,
+                label: "Wallet *"
+              }, null, 8 /* PROPS */, ["modelValue", "onUpdate:modelValue", "options"]),
+              _createVNode(_component_q_select, {
+                filled: "",
+                dense: "",
+                modelValue: _ctx.formDialog.data.currency,
+                "onUpdate:modelValue": $event => ((_ctx.formDialog.data.currency) = $event),
+                type: "text",
+                label: "Fiat currency for fossa",
+                options: _ctx.currency
+              }, null, 8 /* PROPS */, ["modelValue", "onUpdate:modelValue", "options"]),
+              _createVNode(_component_q_input, {
+                filled: "",
+                dense: "",
+                modelValue: _ctx.formDialog.data.profit,
+                "onUpdate:modelValue": $event => ((_ctx.formDialog.data.profit) = $event),
+                modelModifiers: { number: true },
+                min: "0",
+                step: "0.01",
+                type: "number",
+                max: "90",
+                label: "Profit margin (% added to invoices/deducted from faucets)"
+              }, null, 8 /* PROPS */, ["modelValue", "onUpdate:modelValue"]),
+              _createVNode(_component_q_toggle, {
+                label: "On-chain/Liquid support unavailable",
+                "model-value": false,
+                disable: ""
+              }),
+              _cache[26] || (_cache[26] = _createElementVNode("div", { class: "text-caption text-grey" }, " Disabled while a replacement swap provider is integrated. ", -1 /* CACHED */)),
+              _createElementVNode("div", _hoisted_24, [
+                (_ctx.formDialog.data.id)
+                  ? (_openBlock(), _createBlock(_component_q_btn, {
+                      key: 0,
+                      unelevated: "",
+                      color: "primary",
+                      disable:  _ctx.formDialog.data.title == '',
+                      onClick: _ctx.sendFormData
+                    }, {
+                      default: _withCtx(() => [...(_cache[23] || (_cache[23] = [
+                        _createTextVNode("Update Fossa", -1 /* CACHED */)
+                      ]))]),
+                      _: 1 /* STABLE */
+                    }, 8 /* PROPS */, ["disable", "onClick"]))
+                  : (_openBlock(), _createBlock(_component_q_btn, {
+                      key: 1,
+                      unelevated: "",
+                      color: "primary",
+                      disable: _ctx.formDialog.data.title == '',
+                      onClick: _ctx.sendFormData
+                    }, {
+                      default: _withCtx(() => [...(_cache[24] || (_cache[24] = [
+                        _createTextVNode("Create Fossa", -1 /* CACHED */)
+                      ]))]),
+                      _: 1 /* STABLE */
+                    }, 8 /* PROPS */, ["disable", "onClick"])),
+                _createVNode(_component_q_btn, {
+                  onClick: _ctx.cancelFormDialog,
+                  flat: "",
+                  color: "grey",
+                  class: "q-ml-auto"
+                }, {
+                  default: _withCtx(() => [...(_cache[25] || (_cache[25] = [
+                    _createTextVNode("Cancel", -1 /* CACHED */)
+                  ]))]),
+                  _: 1 /* STABLE */
+                }, 8 /* PROPS */, ["onClick"])
+              ])
+            ])
           ]),
           _: 1 /* STABLE */
         })
@@ -597,29 +591,29 @@ const _hoisted_4 = {
 const _hoisted_5 = { class: "col-12 col-sm-6 col-md-5 col-lg-4" }
 const _hoisted_6 = { class: "text-center" }
 const _hoisted_7 = { class: "row q-mt-lg q-gutter-sm" }
-const _hoisted_8 = { class: "row q-mt-lg" }
-const _hoisted_9 = { class: "col-12 col-sm-6 col-md-5 col-lg-4 q-gutter-y-md" }
-const _hoisted_10 = {
+const _hoisted_8 = { class: "q-gutter-md" }
+const _hoisted_9 = { class: "row q-mt-lg" }
+const _hoisted_10 = { class: "col-12 col-sm-6 col-md-5 col-lg-4 q-gutter-y-md" }
+const _hoisted_11 = {
   key: 1,
   class: "text-h4 q-mb-xs"
 }
-const _hoisted_11 = { class: "text-h5" }
+const _hoisted_12 = { class: "text-h5" }
 
 return function render(_ctx, _cache) {
   const _component_q_card = _resolveComponent("q-card")
   const _component_q_spinner = _resolveComponent("q-spinner")
-  const _component_atm_code = _resolveComponent("atm-code")
+  const _component_q_tooltip = _resolveComponent("q-tooltip")
   const _component_q_btn = _resolveComponent("q-btn")
+  const _component_atm_code = _resolveComponent("atm-code")
   const _component_q_icon = _resolveComponent("q-icon")
   const _component_q_card_section = _resolveComponent("q-card-section")
   const _component_center = _resolveComponent("center")
   const _component_q_tab = _resolveComponent("q-tab")
-  const _component_q_tooltip = _resolveComponent("q-tooltip")
   const _component_q_tabs = _resolveComponent("q-tabs")
   const _component_q_separator = _resolveComponent("q-separator")
   const _component_q_tab_panel = _resolveComponent("q-tab-panel")
   const _component_q_input = _resolveComponent("q-input")
-  const _component_q_form = _resolveComponent("q-form")
   const _component_q_tab_panels = _resolveComponent("q-tab-panels")
   const _component_strike = _resolveComponent("strike")
 
@@ -638,6 +632,25 @@ return function render(_ctx, _cache) {
         ]))
       : (_ctx.payment_id)
         ? (_openBlock(), _createElementBlock("div", _hoisted_3, [
+            _createVNode(_component_q_btn, {
+              flat: "",
+              dense: "",
+              class: "float-right",
+              color: "primary",
+              icon: "print",
+              "aria-label": "Print",
+              onClick: _ctx.printReceipt
+            }, {
+              default: _withCtx(() => [
+                _createVNode(_component_q_tooltip, null, {
+                  default: _withCtx(() => [...(_cache[0] || (_cache[0] = [
+                    _createTextVNode("Print receipt", -1 /* CACHED */)
+                  ]))]),
+                  _: 1 /* STABLE */
+                })
+              ]),
+              _: 1 /* STABLE */
+            }, 8 /* PROPS */, ["onClick"]),
             _createElementVNode("h4", null, "ATM receipt for \"" + _toDisplayString(_ctx.data.title) + "\"", 1 /* TEXT */),
             _createElementVNode("table", null, [
               _createElementVNode("tbody", null, [
@@ -653,20 +666,11 @@ return function render(_ctx, _cache) {
                 }), 128 /* KEYED_FRAGMENT */))
               ])
             ]),
-            _cache[0] || (_cache[0] = _createElementVNode("div", { class: "q-mt-lg" }, "Scan to open the claim page", -1 /* CACHED */)),
+            _cache[1] || (_cache[1] = _createElementVNode("div", { class: "q-mt-lg" }, "Scan to open the claim page", -1 /* CACHED */)),
             _createVNode(_component_atm_code, {
               value: _ctx.claimUrl,
               onCopy: $event => (_ctx.copyText(_ctx.claimUrl))
-            }, null, 8 /* PROPS */, ["value", "onCopy"]),
-            _createElementVNode("div", null, [
-              _createVNode(_component_q_btn, {
-                unelevated: "",
-                color: "primary",
-                icon: "print",
-                label: "Print",
-                onClick: _ctx.printReceipt
-              }, null, 8 /* PROPS */, ["onClick"])
-            ])
+            }, null, 8 /* PROPS */, ["value", "onCopy"])
           ]))
         : (_openBlock(), _createElementBlock("div", _hoisted_4, [
             _createElementVNode("div", _hoisted_5, [
@@ -728,7 +732,7 @@ return function render(_ctx, _cache) {
                                 default: _withCtx(() => [
                                   (_ctx.boltz && _ctx.amount_sat < 50000)
                                     ? (_openBlock(), _createBlock(_component_q_tooltip, { key: 0 }, {
-                                        default: _withCtx(() => [...(_cache[1] || (_cache[1] = [
+                                        default: _withCtx(() => [...(_cache[2] || (_cache[2] = [
                                           _createTextVNode("Amount is too small to send over onchain, needs to be 50000+ sats", -1 /* CACHED */)
                                         ]))]),
                                         _: 1 /* STABLE */
@@ -736,7 +740,7 @@ return function render(_ctx, _cache) {
                                     : _createCommentVNode("v-if", true),
                                   (!_ctx.boltz)
                                     ? (_openBlock(), _createBlock(_component_q_tooltip, { key: 1 }, {
-                                        default: _withCtx(() => [...(_cache[2] || (_cache[2] = [
+                                        default: _withCtx(() => [...(_cache[3] || (_cache[3] = [
                                           _createTextVNode("On-chain payouts are currently unavailable", -1 /* CACHED */)
                                         ]))]),
                                         _: 1 /* STABLE */
@@ -754,7 +758,7 @@ return function render(_ctx, _cache) {
                                 default: _withCtx(() => [
                                   (_ctx.boltz && _ctx.amount_sat < 300)
                                     ? (_openBlock(), _createBlock(_component_q_tooltip, { key: 0 }, {
-                                        default: _withCtx(() => [...(_cache[3] || (_cache[3] = [
+                                        default: _withCtx(() => [...(_cache[4] || (_cache[4] = [
                                           _createTextVNode("Amount is too small to send over liquid, needs to be 300+ sats", -1 /* CACHED */)
                                         ]))]),
                                         _: 1 /* STABLE */
@@ -762,7 +766,7 @@ return function render(_ctx, _cache) {
                                     : _createCommentVNode("v-if", true),
                                   (!_ctx.boltz)
                                     ? (_openBlock(), _createBlock(_component_q_tooltip, { key: 1 }, {
-                                        default: _withCtx(() => [...(_cache[4] || (_cache[4] = [
+                                        default: _withCtx(() => [...(_cache[5] || (_cache[5] = [
                                           _createTextVNode("Liquid payouts are currently unavailable", -1 /* CACHED */)
                                         ]))]),
                                         _: 1 /* STABLE */
@@ -782,7 +786,7 @@ return function render(_ctx, _cache) {
                             default: _withCtx(() => [
                               _createVNode(_component_q_tab_panel, { name: "lnurl" }, {
                                 default: _withCtx(() => [
-                                  _cache[6] || (_cache[6] = _createElementVNode("div", { class: "text-h8" }, "LNURL withdraw", -1 /* CACHED */)),
+                                  _cache[7] || (_cache[7] = _createElementVNode("div", { class: "text-h8" }, "LNURL withdraw", -1 /* CACHED */)),
                                   _createElementVNode("div", _hoisted_6, [
                                     _createVNode(_component_atm_code, {
                                       value: _ctx.lnurl,
@@ -795,7 +799,7 @@ return function render(_ctx, _cache) {
                                       color: "grey",
                                       onClick: $event => (_ctx.copyText(_ctx.lnurl, 'LNURL copied to clipboard!'))
                                     }, {
-                                      default: _withCtx(() => [...(_cache[5] || (_cache[5] = [
+                                      default: _withCtx(() => [...(_cache[6] || (_cache[6] = [
                                         _createTextVNode("Copy LNURL ", -1 /* CACHED */)
                                       ]))]),
                                       _: 1 /* STABLE */
@@ -806,35 +810,29 @@ return function render(_ctx, _cache) {
                               }),
                               _createVNode(_component_q_tab_panel, { name: "ln" }, {
                                 default: _withCtx(() => [
-                                  _cache[7] || (_cache[7] = _createElementVNode("div", { class: "text-h8" }, "Lightning / LNaddress / LNURL-pay", -1 /* CACHED */)),
-                                  _createVNode(_component_q_form, {
-                                    onSubmit: _ctx.sendLNaddress,
-                                    class: "q-gutter-md"
-                                  }, {
-                                    default: _withCtx(() => [
-                                      _createVNode(_component_q_input, {
-                                        filled: "",
-                                        dense: "",
-                                        modelValue: _ctx.ln,
-                                        "onUpdate:modelValue": $event => ((_ctx.ln) = $event),
-                                        modelModifiers: { trim: true },
-                                        type: "textarea",
-                                        label: 'Paste an LNaddress or LNURL-pay',
-                                        ref: "textArea"
-                                      }, null, 8 /* PROPS */, ["modelValue", "onUpdate:modelValue"]),
-                                      _createElementVNode("div", _hoisted_8, [
-                                        _createVNode(_component_q_btn, {
-                                          unelevated: "",
-                                          color: "primary",
-                                          disable: _ctx.ln == '',
-                                          type: "submit",
-                                          label: "Withdraw",
-                                          loading: _ctx.sending
-                                        }, null, 8 /* PROPS */, ["disable", "loading"])
-                                      ])
-                                    ]),
-                                    _: 1 /* STABLE */
-                                  }, 8 /* PROPS */, ["onSubmit"])
+                                  _cache[8] || (_cache[8] = _createElementVNode("div", { class: "text-h8" }, "Lightning / LNaddress / LNURL-pay", -1 /* CACHED */)),
+                                  _createElementVNode("div", _hoisted_8, [
+                                    _createVNode(_component_q_input, {
+                                      filled: "",
+                                      dense: "",
+                                      modelValue: _ctx.ln,
+                                      "onUpdate:modelValue": $event => ((_ctx.ln) = $event),
+                                      modelModifiers: { trim: true },
+                                      type: "textarea",
+                                      label: 'Paste an LNaddress or LNURL-pay',
+                                      ref: "textArea"
+                                    }, null, 8 /* PROPS */, ["modelValue", "onUpdate:modelValue"]),
+                                    _createElementVNode("div", _hoisted_9, [
+                                      _createVNode(_component_q_btn, {
+                                        unelevated: "",
+                                        color: "primary",
+                                        disable: _ctx.ln == '',
+                                        onClick: _ctx.sendLNaddress,
+                                        label: "Withdraw",
+                                        loading: _ctx.sending
+                                      }, null, 8 /* PROPS */, ["disable", "onClick", "loading"])
+                                    ])
+                                  ])
                                 ]),
                                 _: 1 /* STABLE */
                               })
@@ -848,7 +846,7 @@ return function render(_ctx, _cache) {
                     _: 1 /* STABLE */
                   }))
             ]),
-            _createElementVNode("div", _hoisted_9, [
+            _createElementVNode("div", _hoisted_10, [
               _createVNode(_component_q_card, null, {
                 default: _withCtx(() => [
                   _createVNode(_component_q_card_section, null, {
@@ -858,15 +856,15 @@ return function render(_ctx, _cache) {
                             key: 0,
                             class: "text-h4 q-mb-xs"
                           }, {
-                            default: _withCtx(() => [...(_cache[8] || (_cache[8] = [
+                            default: _withCtx(() => [...(_cache[9] || (_cache[9] = [
                               _createTextVNode("You can withdraw: ", -1 /* CACHED */)
                             ]))]),
                             _: 1 /* STABLE */
                           }))
-                        : (_openBlock(), _createElementBlock("h1", _hoisted_10, "You can withdraw:")),
-                      _createElementVNode("h3", _hoisted_11, [
+                        : (_openBlock(), _createElementBlock("h1", _hoisted_11, "You can withdraw:")),
+                      _createElementVNode("h3", _hoisted_12, [
                         _createTextVNode(_toDisplayString(_ctx.amount_sat) + " SATS/BTC ", 1 /* TEXT */),
-                        _cache[9] || (_cache[9] = _createElementVNode("br", null, null, -1 /* CACHED */)),
+                        _cache[10] || (_cache[10] = _createElementVNode("br", null, null, -1 /* CACHED */)),
                         _createTextVNode(" " + _toDisplayString((_ctx.amount_sat / 100000000).toFixed(8)) + " BTC ", 1 /* TEXT */)
                       ])
                     ]),
@@ -1159,6 +1157,8 @@ const admin = {
   async mounted() {
     const options = await call('/options')
     this.wallets = options.wallets
+    this.fossaTable.columns.find(c => c.name === 'wallet').format = value =>
+      this.wallets.find(w => w.value === value)?.label || 'Unavailable'
     this.currency = [...new Set(['USD', ...options.currencies, 'sat'])]
     await this.refresh()
   },
