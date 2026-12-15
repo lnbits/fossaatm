@@ -67,6 +67,10 @@ fn validate_device_and_fee() {
         assert!(d.validate(&w, &c).is_err())
     }
     d.profit = 90.;
+    d.base_url = format!("https://{}.test", "x".repeat(42));
+    assert!(d.validate(&w, &c).is_ok());
+    d.base_url.push('s');
+    assert!(d.validate(&w, &c).is_err());
     for origin in [
         "https://api.demo.test",
         "https://x#y",

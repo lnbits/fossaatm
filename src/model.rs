@@ -35,6 +35,13 @@ impl Device {
         if !origin(&self.base_url) || self.base_url.contains("api") {
             return Err("Use an HTTPS origin without the substring api.");
         }
+        // The FOSSA display uses QR version 11-L in byte mode (321 bytes).
+        let firmware_url = self.base_url.len() + "/api/v1/ext/fossaatm/lnurl/".len() + 20 + 3 + 44;
+        let qr_size =
+            self.base_url.len() + "/atm?lightning=".len() + 12 + (firmware_url * 8).div_ceil(5);
+        if qr_size > 321 {
+            return Err("Use a shorter origin so the ATM can display the QR code.");
+        }
         if self.currency != "sat" && !currencies.contains(&self.currency) {
             return Err("Unsupported currency.");
         }
