@@ -3,7 +3,7 @@
   "name": "FOSSA ATM",
   "short_description": "Manage FOSSA ATMs and redeem encrypted vouchers through Lightning.",
   "tile": "/ext-assets/fossaatm/assets/icon.png",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "min_lnbits_version": "1.7.1",
   "extension_type": "wasm",
   "contributors": [
@@ -346,8 +346,8 @@
     "atm",
     "hardware"
   ],
-  "warning": "Requires LNbits dev e3a66e8035a8708cae1614312dadfe57cd26d21e. Released 1.7.1 lacks essential transaction and payment APIs. See README for the firmware URL redirect.",
-  "terms_and_conditions_md": "https://raw.githubusercontent.com/lnbits/fossaatm/v0.1.0/toc.md",
-  "description_md": "https://raw.githubusercontent.com/lnbits/fossaatm/v0.1.0/description.md",
+  "warning": "Requires LNbits dev a77b1dcedbff4c97b641d0af1b3d13457e35d28a. Released 1.7.1 lacks essential transaction and payment APIs. See README for the firmware URL redirect.",
+  "terms_and_conditions_md": "https://raw.githubusercontent.com/lnbits/fossaatm/v0.1.1/toc.md",
+  "description_md": "https://raw.githubusercontent.com/lnbits/fossaatm/v0.1.1/description.md",
   "openapi": "openapi.json"
 }

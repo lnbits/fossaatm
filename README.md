@@ -8,13 +8,13 @@ Pair a FOSSA cash machine with a Lightning wallet. Redeem an encrypted voucher u
 
 ## Compatibility and installation
 
-**Requires LNbits dev [e3a66e8035a8708cae1614312dadfe57cd26d21e](https://github.com/lnbits/lnbits/commit/e3a66e8035a8708cae1614312dadfe57cd26d21e).** The numeric manifest field matches that checkout's version string. Released v1.7.1 lacks essential storage transaction and payment refresh APIs. No stable release has been verified.
+**Requires LNbits dev [a77b1dcedbff4c97b641d0af1b3d13457e35d28a](https://github.com/lnbits/lnbits/commit/a77b1dcedbff4c97b641d0af1b3d13457e35d28a).** The numeric manifest field matches that checkout's version string. Released v1.7.1 lacks essential storage transaction and payment refresh APIs. No stable release has been verified.
 
-1. Download `fossaatm-0.1.0.zip` and `SHA256SUMS` from [v0.1.0](https://github.com/lnbits/fossaatm/releases/tag/v0.1.0) and run `sha256sum -c SHA256SUMS`. The automatic GitHub source archives include development files and are unsuitable for the installer.
+1. Download `fossaatm-0.1.1.zip` and `SHA256SUMS` from [v0.1.1](https://github.com/lnbits/fossaatm/releases/tag/v0.1.1) and run `sha256sum -c SHA256SUMS`. The automatic GitHub source archives include development files and are unsuitable for the installer.
 2. On the pinned build use Extensions with a trusted WASM manifest containing the release. For a private development instance, generate a manifest as below, serve it over HTTPS and add the URL to `LNBITS_WASM_EXTENSIONS_MANIFESTS`. Restart LNbits and open Extensions.
 3. Review the permission requests, install and activate FOSSA ATM, then enable it for your account. The installer initializes empty storage. Existing Python records and URLs stay with the Python extension.
 
-Run this in a v0.1.0 checkout with the verified download in the current folder to create a private manifest.
+Run this in a v0.1.1 checkout with the verified download in the current folder to create a private manifest.
 
 ```sh
 python3 - <<'PY' > fossaatm-dev.json
@@ -22,12 +22,12 @@ import json
 from hashlib import sha256
 from pathlib import Path
 from zipfile import ZipFile
-source = Path("fossaatm-0.1.0.zip")
+source = Path("fossaatm-0.1.1.zip")
 with ZipFile(source) as archive:
     release = json.loads(archive.read("fossaatm/config.json"))
 repo = "https://github.com/lnbits/fossaatm"
-release.update(repo=repo, archive=f"{repo}/releases/download/v0.1.0/{source.name}",
-               details_link="https://raw.githubusercontent.com/lnbits/fossaatm/v0.1.0/config.json",
+release.update(repo=repo, archive=f"{repo}/releases/download/v0.1.1/{source.name}",
+               details_link="https://raw.githubusercontent.com/lnbits/fossaatm/v0.1.1/config.json",
                hash=sha256(source.read_bytes()).hexdigest())
 print(json.dumps({"extensions": [release]}, indent=2))
 PY
@@ -77,7 +77,7 @@ export LNBITS_CORE_PATH="$PWD/.ci/core"
 export LNBITS_REGISTRY_PATH="$PWD/.ci/registry"
 export FOSSA_SOURCE="$PWD/.ci/fossa"
 git clone https://github.com/lnbits/lnbits "$LNBITS_CORE_PATH"
-git -C "$LNBITS_CORE_PATH" checkout e3a66e8035a8708cae1614312dadfe57cd26d21e
+git -C "$LNBITS_CORE_PATH" checkout a77b1dcedbff4c97b641d0af1b3d13457e35d28a
 git clone https://github.com/lnbits/lnbits-extensions-wasm "$LNBITS_REGISTRY_PATH"
 git -C "$LNBITS_REGISTRY_PATH" checkout f8fc89e69dd1ee6c6a90f42f33405ddf7cf25687
 git clone https://github.com/lnbits/fossa_extension "$FOSSA_SOURCE"
@@ -101,8 +101,8 @@ make test-integration
 | Two users, disabled swaps, fiat and fees, grant rejection, concurrent claims, deletion replay, address and LNURL-pay, private host rejection, pending reconciliation | `dev/integration.py` with real FakeWallet invoices, mocked LNURL transport and two simulated wallet response interruptions |
 | Paired light/dark desktop and mobile captures, create, edit, delete, CSV downloads, manual withdrawal, QR decoding, receipt and print preview, console and CSP | `dev/test.mjs` with Chromium |
 
-The optional `FOSSA_SOURCE` checkout enables paired screenshots in `dist`. Matching synthetic records are seeded on the Python side. Captures conceal bearer codes. The LNbits wrapper owns outer page height and modal bounds. The legacy print template is presented as a responsive receipt. The host print contract supplies table and QR label layout. Save SVG opens an image for right-click or long-press. Physical ATMs, NFC tags, thermal printers and live Lightning funds have not been tested.
+The optional `FOSSA_SOURCE` checkout enables paired screenshots in `dist`. Matching synthetic records are seeded on the Python side. Captures conceal bearer codes. The LNbits wrapper owns outer page height and modal bounds. The legacy print template is presented as a responsive receipt. The extension sends a self-contained HTML receipt to the host for confirmation. Titles and table cells are plain text. The claim URL appears only in the embedded PNG. Playwright decodes the printed PNG and verifies it against the receipt QR. Save SVG opens an image for right-click or long-press. Physical ATMs, NFC tags, thermal printers and live Lightning funds have not been tested.
 
 ## Releases
 
-Update matching package, config and lockfile versions and `RELEASE.md`. Review screenshots and the generated component, commit, and wait for CI on `main` to pass. Tag the exact passing commit as `v0.1.0` for this first release. Push the tag once. Actions runs the complete test suite and hands the verified ZIP and checksum directly to the release job. Compare the public downloads with that run's `verified` artifact. Publish any correction under a new patch version.
+Update matching package, config and lockfile versions and `RELEASE.md`. Review screenshots and the generated component, commit, and wait for CI on `main` to pass. Tag the exact passing commit as `v0.1.1` for this patch. Push the tag once. Actions runs the complete test suite and hands the verified ZIP and checksum directly to the release job. Compare the public downloads with that run's `verified` artifact. Publish any correction under a new patch version.

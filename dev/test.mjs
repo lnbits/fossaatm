@@ -193,32 +193,25 @@ try {
             if (width === 1440 && !dark) {
               step = 'print'
               await button('Print').click()
-              await page.getByText('Print QR labels (1)?').waitFor()
+              await page.getByText('Print document?').waitFor()
               await button('OK', page).click()
-              const preview = page.frameLocator(
-                'iframe[title="QR label print preview"]'
-              )
-              await preview.locator('svg').waitFor()
-              const printed = await preview
-                .locator('svg')
-                .evaluate(node => new XMLSerializer().serializeToString(node))
-              const proof = await context.newPage()
-              const source =
-                'data:image/svg+xml;base64,' +
-                Buffer.from(printed).toString('base64')
-              await proof.setContent(
-                '<img width="720" height="720" src="' + source + '">'
-              )
-              assert.ok(
-                (await decode(await proof.locator('img').screenshot())) ===
-                  payload
-              )
-              await proof.close()
-              assert.ok(
-                (await preview.locator('table').innerText()).includes(
-                  '12340 Sats'
-                )
-              )
+              const printed = await page
+                .frameLocator('iframe[title="Extension print preview"]')
+                .locator('img')
+                .evaluate(image => {
+                  const doc = image.ownerDocument
+                  return {
+                    title: doc.querySelector('h1').textContent,
+                    table: doc.querySelector('table').textContent,
+                    src: image.getAttribute('src')
+                  }
+                })
+              assert.equal(printed.title, 'ATM receipt for "Coffee kiosk"')
+              assert.ok(printed.table.includes('12340 Sats'))
+              assert.ok(!/U2FsdGVk|lnbc|payload|lnurl1/i.test(printed.table))
+              assert.ok(printed.src.startsWith('data:image/png;base64,'))
+              const png = Buffer.from(printed.src.split(',')[1], 'base64')
+              assert.ok((await decode(png)) === payload)
             }
             if (width === 390 && dark) {
               step = 'withdraw'

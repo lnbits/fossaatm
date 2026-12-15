@@ -1001,8 +1001,57 @@ const error = e =>
     message: e.message || 'Request failed.'
   })
 const open = url => request({action: 'navigation.open_new_tab', url})
-const print = (qr, title) =>
-  request({action: 'ui.print_document', title, labels: [{title, qr}]})
+const print = async (qr, receipt) => {
+  const page = document.createElement('div')
+  page.style.cssText = 'break-inside:avoid; overflow-wrap:anywhere'
+  if (receipt) {
+    const title = document.createElement('h1')
+    title.textContent = 'ATM receipt for "' + receipt.title + '"'
+    const hint = document.createElement('p')
+    hint.textContent = 'Scan to open the claim page'
+    const table = document.createElement('table')
+    for (const [index, fields] of [
+      ['Field', 'Value'],
+      ...receipt.rows
+    ].entries()) {
+      const row = table.insertRow()
+      for (const value of fields) {
+        const cell = document.createElement(index === 0 ? 'th' : 'td')
+        cell.textContent = value
+        row.append(cell)
+      }
+    }
+    page.append(title, hint, table)
+  }
+  const label = document.createElement('div')
+  label.style.cssText =
+    'text-align:center; font-family:sans-serif; font-size:12pt; width:56mm; margin:3mm auto; break-inside:avoid'
+  label.textContent = 'FOSSA ATM'
+  const image = document.createElement('img')
+  image.alt = 'ATM claim QR code'
+  image.width = image.height = 192
+  image.style.display = 'block'
+  image.style.margin = 'auto'
+  const target = document.createElement('div')
+  try {
+    Vue.render(
+      Vue.h(QrcodeVue.QrcodeCanvas, {
+        value: qr,
+        size: Math.round(576 / (window.devicePixelRatio || 1)),
+        margin: 4,
+        level: 'M'
+      }),
+      target
+    )
+    await Vue.nextTick()
+    image.src = target.querySelector('canvas').toDataURL('image/png')
+  } finally {
+    Vue.render(null, target)
+  }
+  label.append(image)
+  page.append(label)
+  return request({action: 'ui.print_document', html: page.outerHTML})
+}
 async function copy(value) {
   try {
     await Quasar.copyToClipboard(value)
@@ -1096,7 +1145,7 @@ const code = {
   data: () => ({preview: false, image: '', nfc: 'NDEFReader' in window}),
   methods: {
     printCode() {
-      return print(this.value, 'FOSSA ATM')
+      return print(this.value)
     },
     saveImage() {
       const node = this.$el.querySelector('svg').cloneNode(true)
@@ -1344,14 +1393,7 @@ function publicPage(context) {
         )
       },
       printReceipt() {
-        return request({
-          action: 'ui.print_document',
-          title: 'ATM receipt for "' + this.data.title + '"',
-          lines: ['Scan to open the claim page'],
-          columns: ['Field', 'Value'],
-          rows: this.rows,
-          labels: [{qr: this.claimUrl, title: 'FOSSA ATM'}]
-        })
+        return print(this.claimUrl, {title: this.data.title, rows: this.rows})
       },
       async refresh() {
         clearTimeout(timer)
