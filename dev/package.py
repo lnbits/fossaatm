@@ -1,12 +1,13 @@
 """Reproducibly package the runtime and verify it using the registry validator."""
 
-from hashlib import sha256
 import json
 import os
-from pathlib import Path
 import sys
+from hashlib import sha256
+from pathlib import Path
+from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
+
 import tomllib
-from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 
 sys.path.insert(0, os.environ["LNBITS_REGISTRY_PATH"])
 from update_version import validate_wasm_archive_layout, validate_wasm_config
