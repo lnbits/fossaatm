@@ -1,0 +1,60 @@
+<div class="qrcode__outer">
+  <div class="qrcode__wrapper">
+    <qrcode-vue
+      render-as="svg"
+      :value="value"
+      :size="450"
+      :margin="4"
+      level="Q"
+      class="rounded-borders code"
+      @click="$emit('copy')"
+    ></qrcode-vue>
+    <img
+      class="qrcode__image"
+      src="/ext-assets/fossaatm/assets/qr-logo.png"
+      alt=""
+    />
+  </div>
+  <div class="qrcode__buttons row q-gutter-x-sm items-center justify-end">
+    <q-btn
+      v-if="nfc"
+      flat
+      dense
+      class="text-grey"
+      icon="nfc"
+      aria-label="Write NFC tag"
+      @click="writeTag"
+    ></q-btn>
+    <q-btn
+      flat
+      dense
+      class="text-grey"
+      icon="print"
+      aria-label="Print QR"
+      @click="printCode"
+    ></q-btn>
+    <q-btn
+      flat
+      dense
+      class="text-grey"
+      icon="download"
+      aria-label="Save SVG"
+      @click="saveImage"
+    ></q-btn>
+    <q-btn
+      flat
+      dense
+      class="text-grey"
+      icon="content_copy"
+      aria-label="Copy QR"
+      @click="$emit('copy')"
+    ></q-btn>
+  </div>
+  <q-dialog v-model="preview"
+    ><q-card class="q-pa-md"
+      ><p>Right-click or long-press the image to save the SVG.</p>
+      <img class="code" :src="image" alt="Claim QR" />
+      <q-btn flat v-close-popup>Close</q-btn></q-card
+    ></q-dialog
+  >
+</div>

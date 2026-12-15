@@ -1,0 +1,349 @@
+<div class="row q-col-gutter-md">
+  <div class="col-12 col-md-7 q-gutter-y-md">
+    <q-card>
+      <q-card-section>
+        <q-btn unelevated color="primary" @click="formDialog.show = true"
+          >New FOSSA
+        </q-btn>
+      </q-card-section>
+    </q-card>
+
+    <q-card>
+      <q-card-section>
+        <div class="row items-center no-wrap q-mb-md">
+          <div class="col">
+            <h5 class="text-subtitle1 q-my-none">FOSSA</h5>
+          </div>
+
+          <div class="col-auto">
+            <q-input
+              borderless
+              dense
+              debounce="300"
+              v-model="filter"
+              placeholder="Search"
+            >
+              <template v-slot:append>
+                <q-icon name="search"></q-icon>
+              </template>
+            </q-input>
+            <q-btn flat color="grey" @click="exportFossaCSV"
+              >Export to CSV</q-btn
+            >
+          </div>
+        </div>
+        <q-table
+          flat
+          dense
+          :rows="fossa"
+          row-key="id"
+          :columns="fossaTable.columns"
+          v-model:pagination="fossaTable.pagination"
+          :filter="filter"
+          :loading="loading"
+        >
+          <template v-slot:header="props">
+            <q-tr :props="props">
+              <q-th style="width: 5%"></q-th>
+              <q-th style="width: 5%"></q-th>
+              <q-th style="width: 5%"></q-th>
+
+              <q-th
+                v-for="col in props.cols"
+                :key="col.name"
+                :props="props"
+                auto-width
+              >
+                <div v-if="col.name == 'id'"></div>
+                <div v-else v-text="col.label"></div>
+              </q-th>
+              <!-- <q-th auto-width></q-th> -->
+            </q-tr>
+          </template>
+
+          <template v-slot:body="props">
+            <q-tr :props="props">
+              <q-td>
+                <q-btn
+                  flat
+                  dense
+                  size="xs"
+                  aria-label="Edit FOSSA"
+                  @click="openUpdateFossa(props.row.id)"
+                  icon="edit"
+                  color="blue"
+                >
+                  <q-tooltip>Edit FOSSA</q-tooltip>
+                </q-btn>
+              </q-td>
+              <q-td>
+                <q-btn
+                  flat
+                  dense
+                  size="xs"
+                  aria-label="Delete FOSSA"
+                  @click="deleteFossa(props.row.id)"
+                  icon="cancel"
+                  color="pink"
+                >
+                  <q-tooltip>Delete FOSSA</q-tooltip>
+                </q-btn>
+              </q-td>
+              <q-td>
+                <q-btn
+                  flat
+                  dense
+                  size="xs"
+                  aria-label="Device String"
+                  @click="copyDeviceString(props.row.id)"
+                  icon="perm_data_setting"
+                  color="primary"
+                >
+                  <q-tooltip>Device String</q-tooltip>
+                </q-btn>
+              </q-td>
+              <q-td
+                v-for="col in props.cols"
+                :key="col.name"
+                :props="props"
+                auto-width
+              >
+                <div v-if="col.name == 'id'"></div>
+                <div v-else v-text="col.value"></div>
+              </q-td>
+            </q-tr>
+          </template>
+        </q-table>
+      </q-card-section>
+    </q-card>
+
+    <q-card v-if="atmLinks.length > 0">
+      <q-card-section>
+        <div class="row items-center no-wrap q-mb-md">
+          <div class="col">
+            <h5 class="text-subtitle1 q-my-none">ATM Payments</h5>
+          </div>
+
+          <div class="col-auto">
+            <q-input
+              borderless
+              dense
+              debounce="300"
+              v-model="filter"
+              placeholder="Search"
+            >
+              <template v-slot:append>
+                <q-icon name="search"></q-icon>
+              </template>
+            </q-input>
+            <q-btn flat color="grey" @click="exportATMCSV">Export to CSV</q-btn>
+          </div>
+        </div>
+        <q-table
+          flat
+          dense
+          :rows="atmLinks"
+          row-key="id"
+          :columns="atmTable.columns"
+          v-model:pagination="atmTable.pagination"
+          :filter="filter"
+          :loading="loading"
+        >
+          <template v-slot:header="props">
+            <q-tr :props="props">
+              <q-th style="width: 5%"></q-th>
+              <q-th style="width: 5%"></q-th>
+              <q-th
+                v-for="col in props.cols"
+                :key="col.name"
+                :props="props"
+                auto-width
+              >
+                <div v-if="col.name == 'id'"></div>
+                <div v-else v-text="col.label"></div>
+              </q-th>
+              <!-- <q-th auto-width></q-th> -->
+            </q-tr>
+          </template>
+
+          <template v-slot:body="props">
+            <q-tr :props="props">
+              <q-td>
+                <q-btn
+                  flat
+                  dense
+                  size="xs"
+                  aria-label="Open Claim page"
+                  @click="openAtmLink(props.row.id)"
+                  icon="link"
+                  color="grey"
+                >
+                  <q-tooltip>Open Claim page</q-tooltip>
+                </q-btn>
+              </q-td>
+              <q-td>
+                <q-btn
+                  flat
+                  dense
+                  size="xs"
+                  aria-label="Delete ATM Claim"
+                  @click="deleteAtmLink(props.row.id)"
+                  icon="cancel"
+                  color="pink"
+                >
+                  <q-tooltip>Delete ATM Claim</q-tooltip>
+                </q-btn>
+              </q-td>
+              <q-td
+                v-for="col in props.cols"
+                :key="col.name"
+                :props="props"
+                auto-width
+              >
+                <div v-if="col.name == 'id'"></div>
+                <div v-else v-text="col.value"></div>
+              </q-td>
+            </q-tr>
+          </template>
+        </q-table>
+      </q-card-section>
+    </q-card>
+  </div>
+
+  <div class="col-12 col-md-5 q-gutter-y-md">
+    <q-card>
+      <q-card-section>
+        <h6 class="text-subtitle1 q-my-none">
+          LNbits FOSSA ATM Extension (0.4)
+        </h6>
+      </q-card-section>
+      <q-separator></q-separator>
+      <q-card-section>
+        <p>
+          For LNURL based Points of Sale, ATMs, and relay services.<br />
+          LNPoS:
+          <a
+            class="text-secondary"
+            @click.prevent="open($event.currentTarget.href)"
+            href="https://lnbits.github.io/lnpos"
+          >
+            https://lnbits.github.io/lnpos</a
+          ><br />
+          bitcoinSwitch:
+          <a
+            @click.prevent="open($event.currentTarget.href)"
+            class="text-secondary"
+            href="https://github.com/lnbits/bitcoinSwitch"
+          >
+            https://github.com/lnbits/bitcoinSwitch</a
+          ><br />
+          FOSSA:
+          <a
+            class="text-secondary"
+            @click.prevent="open($event.currentTarget.href)"
+            href="https://github.com/lnbits/fossa"
+          >
+            https://github.com/lnbits/fossa</a
+          ><br />
+          <small>
+            Created by,
+            <a
+              class="text-secondary"
+              @click.prevent="open($event.currentTarget.href)"
+              href="https://github.com/benarc"
+              >Ben Arc</a
+            >,
+            <a
+              class="text-secondary"
+              @click.prevent="open($event.currentTarget.href)"
+              href="https://github.com/blackcoffeexbt"
+              >BC</a
+            >,
+            <a
+              class="text-secondary"
+              @click.prevent="open($event.currentTarget.href)"
+              href="https://github.com/motorina0"
+              >Vlad Stan</a
+            >,
+            <a
+              class="text-secondary"
+              @click.prevent="open($event.currentTarget.href)"
+              href="https://github.com/dni"
+              >dni</a
+            >
+          </small>
+        </p>
+      </q-card-section>
+    </q-card>
+  </div>
+
+  <q-dialog v-model="formDialog.show" @hide="closeFormDialog">
+    <q-card class="q-pa-lg q-pt-xl lnbits__dialog-card">
+      <q-form @submit="sendFormData" class="q-gutter-md">
+        <q-input
+          filled
+          dense
+          v-model.trim="formDialog.data.title"
+          type="text"
+          label="Title"
+        ></q-input>
+        <q-select
+          filled
+          dense
+          emit-value
+          map-options
+          v-model="formDialog.data.wallet"
+          :options="wallets"
+          label="Wallet *"
+        ></q-select>
+        <q-select
+          filled
+          dense
+          v-model="formDialog.data.currency"
+          type="text"
+          label="Fiat currency for fossa"
+          :options="currency"
+        ></q-select>
+        <q-input
+          filled
+          dense
+          v-model.number="formDialog.data.profit"
+          min="0"
+          step="0.01"
+          type="number"
+          max="90"
+          label="Profit margin (% added to invoices/deducted from faucets)"
+        ></q-input>
+        <q-toggle
+          label="On-chain/Liquid support unavailable"
+          :model-value="false"
+          disable
+        ></q-toggle>
+        <div class="text-caption text-grey">
+          Disabled while a replacement swap provider is integrated.
+        </div>
+        <div class="row q-mt-lg">
+          <q-btn
+            v-if="formDialog.data.id"
+            unelevated
+            color="primary"
+            :disable=" formDialog.data.title == ''"
+            type="submit"
+            >Update Fossa</q-btn
+          >
+          <q-btn
+            v-else
+            unelevated
+            color="primary"
+            :disable="formDialog.data.title == ''"
+            type="submit"
+            >Create Fossa</q-btn
+          >
+          <q-btn @click="cancelFormDialog" flat color="grey" class="q-ml-auto"
+            >Cancel</q-btn
+          >
+        </div>
+      </q-form>
+    </q-card>
+  </q-dialog>
+</div>

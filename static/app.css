@@ -1,0 +1,74 @@
+body {
+  background: transparent !important;
+}
+#fossaatm {
+  padding: 24px;
+}
+.lnbits__dialog-card {
+  overflow-wrap: anywhere;
+}
+canvas {
+  max-width: 100%;
+  height: auto !important;
+}
+.body--light #fossaatm .q-card {
+  background-color: rgba(255, 255, 255, 0.95) !important;
+}
+@media (max-width: 599px) {
+  #fossaatm {
+    padding: 24px 16px;
+  }
+}
+
+.actions {
+  width: 10%;
+}
+.multiplier {
+  width: 95%;
+}
+.break {
+  overflow-wrap: anywhere;
+}
+.sad {
+  font-size: min(20rem, 82vw);
+}
+.qrcode__outer {
+  margin: 13px auto;
+  max-width: 450px;
+}
+.code {
+  width: 100%;
+  height: auto;
+  cursor: pointer;
+}
+.qrcode__image {
+  pointer-events: none;
+  margin-bottom: 8px;
+}
+.qrcode__buttons {
+  margin-top: 6px;
+}
+.paper {
+  margin: auto;
+  max-width: 21cm;
+  min-height: 29.7cm;
+  padding: 30px 16px;
+  background: white;
+  color: #141414;
+  overflow-wrap: anywhere;
+}
+.paper table {
+  table-layout: fixed;
+  margin: auto;
+  width: 90%;
+  text-align: left;
+}
+.paper td {
+  padding: 12px;
+}
+.paper td:first-child {
+  width: 34%;
+}
+.paper .qrcode__outer {
+  max-width: 400px;
+}

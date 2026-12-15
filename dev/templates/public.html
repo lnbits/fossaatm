@@ -1,0 +1,154 @@
+<div v-if="error" class="q-pa-lg">
+  <q-card class="q-pa-lg">{{error}}</q-card>
+</div>
+<div v-else-if="!data" class="text-center q-pa-lg">
+  <q-spinner size="xl"></q-spinner>
+</div>
+<template v-else-if="payment_id"
+  ><div class="paper text-center">
+    <h4>ATM receipt for "{{ data.title }}"</h4>
+    <table>
+      <tbody>
+        <tr v-for="row in rows" :key="row[0]">
+          <td><b>{{row[0]}}</b></td>
+          <td>{{row[1]}}</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="q-mt-lg">Scan to open the claim page</div>
+    <atm-code :value="claimUrl" @copy="copyText(claimUrl)"></atm-code>
+    <div>
+      <q-btn
+        unelevated
+        color="primary"
+        icon="print"
+        label="Print"
+        @click="printReceipt"
+      ></q-btn>
+    </div>
+  </div>
+</template>
+<template v-else
+  ><div class="row q-col-gutter-md justify-center">
+    <div class="col-12 col-sm-6 col-md-5 col-lg-4">
+      <q-card v-if="used" class="q-pa-lg">
+        <center>
+          <q-icon name="check" color="grey" size="20em"></q-icon>
+          <q-card-section class="text-h6"> {{ status }} </q-card-section>
+        </center>
+      </q-card>
+      <q-card v-else class="q-pa-lg">
+        <q-card-section class="q-pa-none">
+          <q-tabs v-model="tab" active-color="primary" align="justify">
+            <q-tab
+              name="lnurl"
+              label="lnurl"
+              @update="val => tab = val.name"
+            ></q-tab>
+
+            <q-tab
+              name="ln"
+              label="lightning"
+              @update="val => tab = val.name"
+            ></q-tab>
+
+            <q-tab
+              :disable="!boltz || amount_sat < 50000"
+              name="onchain"
+              label="onchain"
+              @update="val => tab = val.name"
+            >
+              <q-tooltip v-if="boltz && amount_sat < 50000"
+                >Amount is too small to send over onchain, needs to be 50000+
+                sats</q-tooltip
+              >
+              <q-tooltip v-if="!boltz"
+                >On-chain payouts are currently unavailable</q-tooltip
+              >
+            </q-tab>
+
+            <q-tab
+              :disable="!boltz || amount_sat < 300"
+              name="liquid"
+              label="liquid"
+              @update="val => tab = val.name"
+            >
+              <q-tooltip v-if="boltz && amount_sat < 300"
+                >Amount is too small to send over liquid, needs to be 300+
+                sats</q-tooltip
+              >
+              <q-tooltip v-if="!boltz"
+                >Liquid payouts are currently unavailable</q-tooltip
+              >
+            </q-tab>
+          </q-tabs>
+          <q-separator></q-separator>
+
+          <q-tab-panels v-model="tab">
+            <q-tab-panel name="lnurl">
+              <div class="text-h8">LNURL withdraw</div>
+              <div class="text-center">
+                <atm-code :value="lnurl" @copy="copyText(lnurl)"></atm-code>
+              </div>
+
+              <div class="row q-mt-lg q-gutter-sm">
+                <q-btn
+                  outline
+                  color="grey"
+                  @click="copyText(lnurl, 'LNURL copied to clipboard!')"
+                  >Copy LNURL
+                </q-btn>
+              </div>
+            </q-tab-panel>
+            <q-tab-panel name="ln">
+              <div class="text-h8">Lightning / LNaddress / LNURL-pay</div>
+              <q-form @submit="sendLNaddress" class="q-gutter-md">
+                <q-input
+                  filled
+                  dense
+                  v-model.trim="ln"
+                  type="textarea"
+                  :label="'Paste an LNaddress or LNURL-pay'"
+                  ref="textArea"
+                >
+                </q-input>
+                <div class="row q-mt-lg">
+                  <q-btn
+                    unelevated
+                    color="primary"
+                    :disable="ln == ''"
+                    type="submit"
+                    label="Withdraw"
+                    :loading="sending"
+                  ></q-btn>
+                </div>
+              </q-form>
+            </q-tab-panel>
+          </q-tab-panels>
+        </q-card-section>
+      </q-card>
+    </div>
+    <div class="col-12 col-sm-6 col-md-5 col-lg-4 q-gutter-y-md">
+      <q-card>
+        <q-card-section>
+          <strike v-if="used" class="text-h4 q-mb-xs"
+            >You can withdraw:
+          </strike>
+          <h1 v-else class="text-h4 q-mb-xs">You can withdraw:</h1>
+          <h3 class="text-h5">
+            {{amount_sat}} SATS/BTC <br />
+            {{(amount_sat / 100000000).toFixed(8)}} BTC
+          </h3>
+        </q-card-section>
+        <q-card-section class="q-pt-lg q-pb-xl">
+          <q-btn
+            v-if="recentpay"
+            label="View receipt"
+            color="primary"
+            unelevated
+            @click="receipt"
+          ></q-btn>
+        </q-card-section>
+      </q-card>
+    </div></div
+></template>
