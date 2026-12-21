@@ -232,20 +232,7 @@ fn payout(requested: &Claim, challenge: &str, pr: &str) -> Result {
     });
     if !response.ok {
         // Only grant failures known to precede wallet dispatch can release the reservation.
-        if matches!(
-            response.error.as_deref(),
-            Some(
-                "missing background payment grant"
-                    | "missing wallet background grant"
-                    | "background grant disabled"
-                    | "payment exceeds max amount"
-                    | "external destination not allowed"
-                    | "destination wallet is not owned by user"
-                    | "wallet cannot send payments"
-                    | "extension disabled for user"
-                    | "extension access revoked"
-            )
-        ) {
+        if grant_denied(&response) {
             claim.state = State::Ready;
             set("claims", &claim)?;
             return Err("Wallet grant required. Contact the operator, then use a new invoice.");
@@ -330,4 +317,66 @@ fn key<'a>(v: &'a Value, name: &str) -> Result<&'a str> {
 }
 fn secret() -> lightning::RandomSecretAndHashResponse {
     lightning::random_secret_and_hash(lightning::RandomSecretAndHashRequest { length: 32 })
+}
+
+fn grant_denied(p: &wit::PayResponse) -> bool {
+    !p.ok
+        && !p.pending
+        && !p.success
+        && p.payment_hash.is_none()
+        && p.checking_id.is_none()
+        && p.payment_request.is_none()
+        && p.status.is_none()
+        && p.amount_msat == 0
+        && p.fee_msat == 0
+        && matches!(
+            p.error.as_deref(),
+            Some(
+                "missing background payment grant"
+                    | "missing wallet background grant"
+                    | "background grant disabled"
+                    | "payment exceeds max amount"
+                    | "Background payment destination not allowed."
+                    | "Background payments to the same wallet are not allowed."
+                    | "Could not validate background payment destination."
+                    | "external destination not allowed"
+                    | "destination wallet is not owned by user"
+                    | "wallet cannot send payments"
+                    | "extension disabled for user"
+                    | "extension access revoked"
+            )
+        )
+}
+
+#[test]
+fn destination_denials_require_no_evidence_of_dispatch() {
+    for reason in [
+        "Background payment destination not allowed.",
+        "Background payments to the same wallet are not allowed.",
+        "Could not validate background payment destination.",
+    ] {
+        let mut p = wit::PayResponse {
+            ok: false,
+            error: Some(reason.into()),
+            checking_id: None,
+            payment_hash: None,
+            status: None,
+            amount_msat: 0,
+            fee_msat: 0,
+            pending: false,
+            success: false,
+            payment_request: None,
+        };
+        assert!(grant_denied(&p));
+        p.pending = true;
+        assert!(!grant_denied(&p));
+        p.pending = false;
+        p.payment_hash = Some("ab".repeat(32));
+        assert!(!grant_denied(&p));
+        p.payment_hash = None;
+        p.error = Some(format!("Payment failed: {reason}"));
+        assert!(!grant_denied(&p));
+        p.error = Some("timeout".into());
+        assert!(!grant_denied(&p));
+    }
 }
